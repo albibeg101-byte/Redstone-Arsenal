@@ -2,6 +2,7 @@ package com.example.redstonearsenal.entity;
 
 import com.example.redstonearsenal.registry.ModItems;
 import net.minecraft.block.Blocks;
+import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.ai.attributes.AttributeModifierMap;
 import net.minecraft.entity.ai.attributes.Attributes;
@@ -25,7 +26,7 @@ public class RedstoneGolemEntity extends IronGolemEntity {
     private static final int CORE_CHARGE = 350;
     private int energy = MAX_ENERGY;
 
-    public RedstoneGolemEntity(EntityType<? extends IronGolemEntity> type, World world) {
+    public RedstoneGolemEntity(EntityType<? extends RedstoneGolemEntity> type, World world) {
         super(type, world);
         setPersistenceRequired();
     }
@@ -66,7 +67,7 @@ public class RedstoneGolemEntity extends IronGolemEntity {
     }
 
     @Override
-    public boolean doHurtTarget(net.minecraft.entity.Entity target) {
+    public boolean doHurtTarget(Entity target) {
         if (energy < ATTACK_COST) return false;
         boolean hit = super.doHurtTarget(target);
         if (hit) {
