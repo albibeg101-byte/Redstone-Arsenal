@@ -145,7 +145,7 @@ public class RedstoneGolemEntity extends IronGolemEntity {
             return;
         }
 
-        if (getEnergy() >= MAX_ENERGY - 45) {
+        if (getEnergy() >= MAX_ENERGY) {
             boolean wasRecharging = seekingRecharge || rechargingOnBlock || rechargeTarget != null;
             seekingRecharge = false;
             rechargingOnBlock = false;
