@@ -8,7 +8,7 @@ import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.fml.RegistryObject;
 
-public class ModEntities {
+public final class ModEntities {
     public static final DeferredRegister<EntityType<?>> ENTITIES =
             DeferredRegister.create(ForgeRegistries.ENTITIES, RedstoneArsenal.MOD_ID);
 
@@ -17,5 +17,8 @@ public class ModEntities {
                     EntityType.Builder.<RedstoneGolemEntity>of(RedstoneGolemEntity::new, EntityClassification.CREATURE)
                             .sized(1.4F, 2.7F)
                             .clientTrackingRange(10)
-                            .build("redstone_golem"));
+                            .updateInterval(3)
+                            .build(RedstoneArsenal.MOD_ID + ":redstone_golem"));
+
+    private ModEntities() {}
 }
