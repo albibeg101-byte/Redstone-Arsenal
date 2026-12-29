@@ -141,6 +141,10 @@ public class RedstoneGolemEntity extends IronGolemEntity {
      * the capacitor is full, then resumes its regular movement behavior.
      */
     private void updateRechargeSeeking() {
+        // A low capacitor has priority over combat: disengage and seek a charger.
+        if (getEnergy() <= LOW_ENERGY_THRESHOLD && getTarget() != null) {
+            setTarget(null);
+        }
         if (getTarget() != null) {
             return;
         }
@@ -352,10 +356,10 @@ public class RedstoneGolemEntity extends IronGolemEntity {
     public ActionResultType mobInteract(PlayerEntity player, Hand hand) {
         ItemStack held = player.getItemInHand(hand);
 
-        if (held.getItem() == Items.IRON_INGOT) {
+        if (held.getItem() == Items.IRON_INGOT || held.getItem() == Items.IRON_BLOCK) {
             if (!level.isClientSide) {
                 player.displayClientMessage(new StringTextComponent(
-                        "Редстоунового голема нельзя лечить железом. Используй редстоуновое ядро."), true);
+                        "Железо не подходит для ремонта редстоунового голема. Используй редстоуновое ядро."), true);
             }
             return ActionResultType.sidedSuccess(level.isClientSide);
         }
