@@ -229,7 +229,7 @@ public class RedstoneGolemEntity extends IronGolemEntity {
 
         for (BlockPos candidate : candidates) {
             Path path = getNavigation().createPath(candidate.above(), 0);
-            if (path != null) {
+            if (path != null && path.canReach()) {
                 return candidate;
             }
         }
