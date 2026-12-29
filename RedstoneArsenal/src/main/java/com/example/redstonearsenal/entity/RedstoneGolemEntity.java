@@ -5,7 +5,7 @@ import net.minecraft.block.Blocks;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.ai.attributes.AttributeModifierMap;
 import net.minecraft.entity.ai.attributes.Attributes;
-import net.minecraft.entity.monster.IronGolemEntity;
+import net.minecraft.entity.passive.IronGolemEntity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.ActionResultType;
@@ -19,11 +19,6 @@ import net.minecraft.world.World;
 import net.minecraft.nbt.CompoundNBT;
 import net.minecraft.particles.ParticleTypes;
 
-/**
- * A redstone-powered iron golem variant. It keeps the vanilla iron golem AI,
- * so it naturally defends villages and attacks hostile mobs without custom
- * target code that could cause server/client desynchronisation.
- */
 public class RedstoneGolemEntity extends IronGolemEntity {
     private static final int MAX_ENERGY = 1000;
     private static final int ATTACK_COST = 25;
@@ -57,7 +52,6 @@ public class RedstoneGolemEntity extends IronGolemEntity {
             }
             return;
         }
-
         if (tickCount % 20 == 0) {
             BlockPos below = blockPosition().below();
             if (level.getBlockState(below).getBlock() == Blocks.REDSTONE_BLOCK) {
@@ -73,9 +67,7 @@ public class RedstoneGolemEntity extends IronGolemEntity {
 
     @Override
     public boolean doHurtTarget(net.minecraft.entity.Entity target) {
-        if (energy < ATTACK_COST) {
-            return false;
-        }
+        if (energy < ATTACK_COST) return false;
         boolean hit = super.doHurtTarget(target);
         if (hit) {
             energy = Math.max(0, energy - ATTACK_COST);
@@ -95,9 +87,7 @@ public class RedstoneGolemEntity extends IronGolemEntity {
                 int oldEnergy = energy;
                 energy = Math.min(MAX_ENERGY, energy + CORE_CHARGE);
                 heal(8.0F);
-                if (!player.abilities.instabuild) {
-                    held.shrink(1);
-                }
+                if (!player.abilities.instabuild) held.shrink(1);
                 player.displayClientMessage(new StringTextComponent(
                         "Редстоун-голем заряжен: " + energy + "/" + MAX_ENERGY), true);
                 if (energy > oldEnergy) {
@@ -124,11 +114,6 @@ public class RedstoneGolemEntity extends IronGolemEntity {
         }
     }
 
-    public int getEnergy() {
-        return energy;
-    }
-
-    public boolean isPowered() {
-        return energy > 0;
-    }
+    public int getEnergy() { return energy; }
+    public boolean isPowered() { return energy > 0; }
 }
