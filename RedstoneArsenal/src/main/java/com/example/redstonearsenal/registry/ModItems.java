@@ -4,7 +4,7 @@ import com.example.redstonearsenal.RedstoneArsenal;
 import com.example.redstonearsenal.item.RedstoneGunItem;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemGroup;
-import net.minecraft.item.SpawnEggItem;
+import net.minecraftforge.common.ForgeSpawnEggItem;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.fml.RegistryObject;
@@ -28,6 +28,6 @@ public class ModItems {
                     new Item.Properties().stacksTo(1).durability(900).tab(ItemGroup.TAB_COMBAT)));
 
     public static final RegistryObject<Item> GOLEM_SPAWN_EGG = ITEMS.register("redstone_golem_spawn_egg",
-            () -> new SpawnEggItem(ModEntities.REDSTONE_GOLEM.get(), 0x8B2525, 0xE34B35,
+            () -> new ForgeSpawnEggItem(ModEntities.REDSTONE_GOLEM, 0x8B2525, 0xE34B35,
                     new Item.Properties().tab(ItemGroup.TAB_MISC)));
 }
