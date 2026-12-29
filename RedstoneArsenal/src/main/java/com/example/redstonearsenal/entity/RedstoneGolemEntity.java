@@ -44,7 +44,7 @@ public class RedstoneGolemEntity extends IronGolemEntity {
         if (level.isClientSide) {
             if (isPowered() && tickCount % 5 == 0) {
                 Vector3d p = position();
-                level.addParticle(ParticleTypes.REDSTONE,
+                level.addParticle(ParticleTypes.CRIT,
                         p.x + (random.nextDouble() - 0.5D) * 0.9D,
                         p.y + 1.2D + random.nextDouble() * 0.8D,
                         p.z + (random.nextDouble() - 0.5D) * 0.9D,
