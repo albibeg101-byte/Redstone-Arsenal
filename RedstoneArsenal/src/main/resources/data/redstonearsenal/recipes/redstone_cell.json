@@ -1,9 +1,0 @@
-{
-  "type": "minecraft:crafting_shaped",
-  "pattern": [" R ", "IRI", " R "],
-  "key": {
-    "R": {"item": "minecraft:redstone"},
-    "I": {"item": "minecraft:iron_ingot"}
-  },
-  "result": {"item": "redstonearsenal:redstone_cell", "count": 4}
-}
