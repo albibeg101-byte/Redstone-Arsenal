@@ -174,7 +174,7 @@ public class RedstoneGolemEntity extends IronGolemEntity {
         List<MonsterEntity> nearbyHostiles = level.getEntitiesOfClass(
                 MonsterEntity.class,
                 area,
-                mob -> mob.isAlive() && mob != this
+                mob -> mob.isAlive()
         );
 
         if (nearbyHostiles.isEmpty()) {
