@@ -10,11 +10,13 @@ import net.minecraft.entity.monster.MonsterEntity;
 import net.minecraft.entity.passive.IronGolemEntity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.ItemStack;
+import net.minecraft.item.Items;
 import net.minecraft.nbt.CompoundNBT;
 import net.minecraft.network.datasync.DataParameter;
 import net.minecraft.network.datasync.DataSerializers;
 import net.minecraft.network.datasync.EntityDataManager;
 import net.minecraft.particles.ParticleTypes;
+import net.minecraft.pathfinding.Path;
 import net.minecraft.potion.EffectInstance;
 import net.minecraft.potion.Effects;
 import net.minecraft.util.ActionResultType;
@@ -28,6 +30,8 @@ import net.minecraft.util.math.vector.Vector3d;
 import net.minecraft.util.text.StringTextComponent;
 import net.minecraft.world.World;
 
+import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 
 /**
@@ -42,6 +46,11 @@ public class RedstoneGolemEntity extends IronGolemEntity {
     private static final int OVERLOAD_PULSE_COST = 260;
     private static final int PULSE_COOLDOWN_TICKS = 180;
 
+    private static final int LOW_ENERGY_THRESHOLD = 220;
+    private static final int RECHARGE_SEARCH_RADIUS = 24;
+    private static final int RECHARGE_VERTICAL_RADIUS = 8;
+    private static final int RECHARGE_SEARCH_INTERVAL = 40;
+
     private static final DataParameter<Integer> ENERGY =
             EntityDataManager.defineId(RedstoneGolemEntity.class, DataSerializers.INT);
     private static final DataParameter<Boolean> GUARD_MODE =
@@ -50,6 +59,9 @@ public class RedstoneGolemEntity extends IronGolemEntity {
     private int pulseCooldown;
     private BlockPos guardPosition;
     private boolean guardPositionInitialized;
+    private boolean seekingRecharge;
+    private boolean rechargingOnBlock;
+    private BlockPos rechargeTarget;
 
     public RedstoneGolemEntity(EntityType<? extends RedstoneGolemEntity> type, World world) {
         super(type, world);
@@ -90,6 +102,7 @@ public class RedstoneGolemEntity extends IronGolemEntity {
         }
 
         updateCapacitor();
+        updateRechargeSeeking();
         updateGuardAnchor();
         tryCapacitorPulse();
     }
@@ -121,12 +134,115 @@ public class RedstoneGolemEntity extends IronGolemEntity {
         }
     }
 
+
+    /**
+     * At 220 energy or less, the golem temporarily overrides normal post/patrol
+     * movement and looks for a reachable redstone block. It stays there until
+     * the capacitor is full, then resumes its regular movement behavior.
+     */
+    private void updateRechargeSeeking() {
+        if (getTarget() != null) {
+            return;
+        }
+
+        if (getEnergy() >= MAX_ENERGY - 45) {
+            boolean wasRecharging = seekingRecharge || rechargingOnBlock || rechargeTarget != null;
+            seekingRecharge = false;
+            rechargingOnBlock = false;
+            rechargeTarget = null;
+            if (wasRecharging) {
+                getNavigation().stop();
+            }
+            return;
+        }
+
+        if (isStandingOnRedstoneBlock()) {
+            rechargingOnBlock = true;
+            seekingRecharge = false;
+            rechargeTarget = null;
+            getNavigation().stop();
+            return;
+        }
+
+        rechargingOnBlock = false;
+        if (!seekingRecharge && getEnergy() <= LOW_ENERGY_THRESHOLD) {
+            seekingRecharge = true;
+        }
+
+        if (!seekingRecharge || tickCount % RECHARGE_SEARCH_INTERVAL != 0) {
+            return;
+        }
+
+        if (rechargeTarget == null || !isValidCharger(rechargeTarget)) {
+            rechargeTarget = findNearestReachableCharger();
+        }
+
+        if (rechargeTarget != null) {
+            BlockPos standingPosition = rechargeTarget.above();
+            getNavigation().moveTo(
+                    standingPosition.getX() + 0.5D,
+                    standingPosition.getY(),
+                    standingPosition.getZ() + 0.5D,
+                    1.15D
+            );
+        }
+    }
+
+    private boolean isStandingOnRedstoneBlock() {
+        return level.getBlockState(blockPosition().below()).getBlock() == Blocks.REDSTONE_BLOCK;
+    }
+
+    private boolean isValidCharger(BlockPos charger) {
+        if (level.getBlockState(charger).getBlock() != Blocks.REDSTONE_BLOCK) {
+            return false;
+        }
+        // The golem is 2.7 blocks tall, so reserve three clear blocks above the charger.
+        for (int height = 1; height <= 3; height++) {
+            if (!level.getBlockState(charger.above(height)).isAir()) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    private BlockPos findNearestReachableCharger() {
+        BlockPos origin = blockPosition();
+        List<BlockPos> candidates = new ArrayList<>();
+
+        for (int x = -RECHARGE_SEARCH_RADIUS; x <= RECHARGE_SEARCH_RADIUS; x++) {
+            for (int y = -RECHARGE_VERTICAL_RADIUS; y <= RECHARGE_VERTICAL_RADIUS; y++) {
+                for (int z = -RECHARGE_SEARCH_RADIUS; z <= RECHARGE_SEARCH_RADIUS; z++) {
+                    BlockPos candidate = origin.offset(x, y, z);
+                    if (isValidCharger(candidate)) {
+                        candidates.add(candidate);
+                    }
+                }
+            }
+        }
+
+        candidates.sort(Comparator.comparingDouble(pos -> {
+            double dx = pos.getX() + 0.5D - getX();
+            double dy = pos.getY() + 1.0D - getY();
+            double dz = pos.getZ() + 0.5D - getZ();
+            return dx * dx + dy * dy + dz * dz;
+        }));
+
+        for (BlockPos candidate : candidates) {
+            Path path = getNavigation().createPath(candidate.above(), 0);
+            if (path != null) {
+                return candidate;
+            }
+        }
+        return null;
+    }
+
     /**
      * Guard mode remembers a post and returns to it when the golem wanders too far.
      * Sneak + empty hand switches to patrol mode.
      */
     private void updateGuardAnchor() {
-        if (!isGuardMode() || guardPosition == null || getTarget() != null || tickCount % 30 != 0) {
+        if ((seekingRecharge && rechargeTarget != null) || rechargingOnBlock || !isGuardMode()
+                || guardPosition == null || getTarget() != null || tickCount % 30 != 0) {
             return;
         }
 
@@ -236,6 +352,14 @@ public class RedstoneGolemEntity extends IronGolemEntity {
     public ActionResultType mobInteract(PlayerEntity player, Hand hand) {
         ItemStack held = player.getItemInHand(hand);
 
+        if (held.getItem() == Items.IRON_INGOT) {
+            if (!level.isClientSide) {
+                player.displayClientMessage(new StringTextComponent(
+                        "Редстоунового голема нельзя лечить железом. Используй редстоуновое ядро."), true);
+            }
+            return ActionResultType.sidedSuccess(level.isClientSide);
+        }
+
         if (held.getItem() == ModItems.REDSTONE_CORE.get()) {
             if (!level.isClientSide) {
                 int before = getEnergy();
@@ -344,6 +468,7 @@ public class RedstoneGolemEntity extends IronGolemEntity {
         tag.putInt("PulseCooldown", pulseCooldown);
         tag.putBoolean("GuardMode", isGuardMode());
         tag.putBoolean("HasGuardPosition", guardPositionInitialized);
+        tag.putBoolean("SeekingRecharge", seekingRecharge);
 
         if (guardPosition != null) {
             tag.putInt("GuardX", guardPosition.getX());
@@ -359,6 +484,9 @@ public class RedstoneGolemEntity extends IronGolemEntity {
         pulseCooldown = Math.max(0, tag.getInt("PulseCooldown"));
         entityData.set(GUARD_MODE, !tag.contains("GuardMode") || tag.getBoolean("GuardMode"));
         guardPositionInitialized = tag.getBoolean("HasGuardPosition");
+        seekingRecharge = tag.getBoolean("SeekingRecharge") || getEnergy() <= LOW_ENERGY_THRESHOLD;
+        rechargeTarget = null;
+        rechargingOnBlock = false;
 
         if (guardPositionInitialized && tag.contains("GuardX") && tag.contains("GuardY") && tag.contains("GuardZ")) {
             guardPosition = new BlockPos(tag.getInt("GuardX"), tag.getInt("GuardY"), tag.getInt("GuardZ"));
