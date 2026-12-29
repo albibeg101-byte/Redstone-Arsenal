@@ -3,10 +3,10 @@ loaderVersion="[36,)"
 license="MIT"
 [[mods]]
 modId="redstonearsenal"
-version="1.3.0"
+version="1.4.0"
 displayName="Redstone Arsenal"
 authors="Redstone Arsenal Team"
-description='''A capacitor-powered redstone sentinel with a rechargeable barrier, repulsion pulse, and guard/patrol modes for Minecraft 1.16.5.'''
+description='''A custom armored redstone sentinel with its own model, hitbox and live capacitor readout for Minecraft 1.16.5.'''
 [[dependencies.redstonearsenal]]
 modId="forge"
 mandatory=true
