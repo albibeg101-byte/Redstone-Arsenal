@@ -376,6 +376,10 @@ public class RedstoneGolemEntity extends IronGolemEntity {
         return entityData.get(ENERGY);
     }
 
+    public int getMaxEnergy() {
+        return MAX_ENERGY;
+    }
+
     public boolean isPowered() {
         return getEnergy() > 0;
     }
