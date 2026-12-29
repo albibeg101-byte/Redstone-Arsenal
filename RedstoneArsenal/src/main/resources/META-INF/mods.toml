@@ -3,10 +3,10 @@ loaderVersion="[36,)"
 license="MIT"
 [[mods]]
 modId="redstonearsenal"
-version="1.5.0"
+version="1.6.0"
 displayName="Redstone Arsenal"
 authors="Redstone Arsenal Team"
-description='''A custom armored redstone sentinel with a refined UV texture, unique power core, automatic redstone charging behavior and live capacitor readout for Minecraft 1.16.5.'''
+description='''A custom armored redstone sentinel with a refined UV texture, unique power core, automatic low-energy redstone seeking and charging behavior and live capacitor readout for Minecraft 1.16.5.'''
 [[dependencies.redstonearsenal]]
 modId="forge"
 mandatory=true
