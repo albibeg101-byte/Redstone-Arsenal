@@ -1,0 +1,40 @@
+name: Build Redstone Arsenal
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java 8
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '8'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '7.3.3'
+
+      - name: Build Forge mod
+        working-directory: RedstoneArsenal
+        run: gradle --no-daemon --stacktrace clean build
+
+      - name: Upload mod JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: RedstoneArsenal-Forge-1.16.5
+          path: RedstoneArsenal/build/libs/*.jar
+          if-no-files-found: error
+          retention-days: 14

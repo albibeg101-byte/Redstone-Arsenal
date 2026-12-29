@@ -1,0 +1,8 @@
+{
+  "item.redstonearsenal.redstone_cell": "Редстоуновый патрон",
+  "item.redstonearsenal.redstone_core": "Редстоуновое ядро",
+  "item.redstonearsenal.redstone_pistol": "Редстоуновый пистолет",
+  "item.redstonearsenal.redstone_rifle": "Редстоуновый автомат",
+  "entity.redstonearsenal.redstone_golem": "Редстоуновый голем",
+  "item.redstonearsenal.redstone_golem_spawn_egg": "Яйцо призыва редстоунового голема"
+}

@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": ["III", "RCR", " SI"],
+  "key": {
+    "I": {"item": "minecraft:iron_ingot"},
+    "R": {"item": "minecraft:redstone"},
+    "C": {"item": "redstonearsenal:redstone_core"},
+    "S": {"item": "minecraft:stick"}
+  },
+  "result": {"item": "redstonearsenal:redstone_rifle"}
+}

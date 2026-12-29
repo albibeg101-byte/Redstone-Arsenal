@@ -1,0 +1,24 @@
+modLoader="javafml"
+loaderVersion="[36,)"
+license="MIT"
+
+[[mods]]
+modId="redstonearsenal"
+version="1.0.0"
+displayName="Redstone Arsenal"
+authors="Redstone Arsenal Team"
+description='''Redstone-powered golem and redstone-powered equipment for Minecraft 1.16.5.'''
+
+[[dependencies.redstonearsenal]]
+modId="forge"
+mandatory=true
+versionRange="[36.2.0,37)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.redstonearsenal]]
+modId="minecraft"
+mandatory=true
+versionRange="[1.16.5,1.17)"
+ordering="NONE"
+side="BOTH"
