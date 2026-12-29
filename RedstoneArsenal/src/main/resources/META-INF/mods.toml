@@ -3,7 +3,7 @@ loaderVersion="[36,)"
 license="MIT"
 [[mods]]
 modId="redstonearsenal"
-version="1.2.2"
+version="1.2.3"
 displayName="Redstone Arsenal"
 authors="Redstone Arsenal Team"
 description='''A redstone-powered guardian golem with custom texture and recharge mechanics for Minecraft 1.16.5.'''
