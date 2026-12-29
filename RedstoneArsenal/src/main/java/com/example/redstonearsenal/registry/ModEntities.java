@@ -15,7 +15,8 @@ public final class ModEntities {
     public static final RegistryObject<EntityType<RedstoneGolemEntity>> REDSTONE_GOLEM =
             ENTITIES.register("redstone_golem", () ->
                     EntityType.Builder.<RedstoneGolemEntity>of(RedstoneGolemEntity::new, EntityClassification.CREATURE)
-                            .sized(1.4F, 2.7F)
+                            // Wider shoulders and long mechanical arms; tall enough for the antenna/head assembly.
+                            .sized(1.7F, 2.7F)
                             .clientTrackingRange(10)
                             .updateInterval(3)
                             .build(RedstoneArsenal.MOD_ID + ":redstone_golem"));
