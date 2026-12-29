@@ -1,1 +1,6 @@
-{"parent":"item/generated","textures":{"layer0":"minecraft:item/redstone_block"}}
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "minecraft:block/redstone_block"
+  }
+}
