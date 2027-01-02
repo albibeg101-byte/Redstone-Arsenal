@@ -62,11 +62,15 @@ public class RedstoneGolemModel extends EntityModel<RedstoneGolemEntity> {
 
         leftLeg = new ModelRenderer(this);
         leftLeg.setPos(-4.0F, 11.0F, 0.0F);
+        // Upper thigh armor bridges the pelvis to the lower-leg segment.
+        leftLeg.texOffs(0, 84).addBox(-4.0F, -11.0F, -3.0F, 8.0F, 11.0F, 6.0F);
         leftLeg.texOffs(0, 48).addBox(-3.0F, 0.0F, -3.0F, 6.0F, 11.0F, 6.0F);
         leftLeg.texOffs(56, 48).addBox(-4.0F, 8.0F, -4.0F, 8.0F, 4.0F, 8.0F);
 
         rightLeg = new ModelRenderer(this);
         rightLeg.setPos(4.0F, 11.0F, 0.0F);
+        // Mirrored upper thigh armor; dedicated UV island avoids texture overlap.
+        rightLeg.texOffs(30, 84).addBox(-4.0F, -11.0F, -3.0F, 8.0F, 11.0F, 6.0F);
         rightLeg.texOffs(28, 48).addBox(-3.0F, 0.0F, -3.0F, 6.0F, 11.0F, 6.0F);
         rightLeg.texOffs(92, 48).addBox(-4.0F, 8.0F, -4.0F, 8.0F, 4.0F, 8.0F);
 
