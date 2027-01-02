@@ -1,0 +1,12 @@
+{
+ "schemaVersion": 1,
+ "id": "the_signal",
+ "version": "${version}",
+ "name": "THE SIGNAL: Analog Horror",
+ "description": "A slow-burn analog horror experience. Watch the signal. Do not trust the broadcasts.",
+ "authors": ["OpenAI"],
+ "license": "MIT",
+ "environment": "client",
+ "entrypoints": { "client": ["dev.signal.TheSignalClient"] },
+ "depends": { "fabricloader": ">=0.14.0", "minecraft": "1.16.5", "fabric": "*" }
+}
