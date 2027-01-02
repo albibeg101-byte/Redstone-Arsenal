@@ -7,6 +7,7 @@ import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.text.ITextComponent;
 import net.minecraft.util.text.StringTextComponent;
+import net.minecraft.util.text.TextFormatting;
 
 public class RedstoneGolemRenderer extends MobRenderer<RedstoneGolemEntity, RedstoneGolemModel> {
     private static final ResourceLocation TEXTURE = new ResourceLocation(
@@ -37,16 +38,11 @@ public class RedstoneGolemRenderer extends MobRenderer<RedstoneGolemEntity, Reds
                                  int packedLight) {
         int energy = entity.getEnergy();
         int maxEnergy = entity.getMaxEnergy();
-        int filled = Math.max(0, Math.min(12, Math.round(energy * 12.0F / maxEnergy)));
 
-        StringBuilder bar = new StringBuilder("[");
-        for (int i = 0; i < 12; i++) {
-            bar.append(i < filled ? '#' : '-');
-        }
-        bar.append(']');
-
+        // Plain yellow text only: no hash marks, brackets, box-drawing characters or ASCII bar.
         ITextComponent readout = new StringTextComponent(
-                "ЗАРЯД " + energy + "/" + maxEnergy + " " + bar);
+                "ЗАРЯД: " + energy + " / " + maxEnergy)
+                .withStyle(TextFormatting.YELLOW);
         super.renderNameTag(entity, readout, matrixStack, buffer, packedLight);
     }
 }
