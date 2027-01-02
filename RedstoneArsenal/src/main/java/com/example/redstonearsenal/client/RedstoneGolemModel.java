@@ -8,7 +8,7 @@ import com.mojang.blaze3d.vertex.IVertexBuilder;
 
 /**
  * Custom block-built Redstone Sentinel model.
- * UVs are authored for redstone_golem.png (128x128).
+ * The 128x128 UV atlas uses a separate, non-overlapping region for every cube.
  */
 public class RedstoneGolemModel extends EntityModel<RedstoneGolemEntity> {
     private final ModelRenderer head;
@@ -33,46 +33,46 @@ public class RedstoneGolemModel extends EntityModel<RedstoneGolemEntity> {
 
         torso = new ModelRenderer(this);
         torso.setPos(0.0F, -7.0F, 0.0F);
-        torso.texOffs(0, 18).addBox(-7.0F, -5.0F, -4.0F, 14.0F, 12.0F, 8.0F);
+        torso.texOffs(36, 0).addBox(-7.0F, -5.0F, -4.0F, 14.0F, 12.0F, 8.0F);
 
         // Raised power housing and the red crystal sitting inside it.
         coreFrame = new ModelRenderer(this);
         coreFrame.setPos(0.0F, -7.0F, -4.0F);
-        coreFrame.texOffs(52, 0).addBox(-4.0F, -4.0F, -1.0F, 8.0F, 8.0F, 2.0F);
+        coreFrame.texOffs(84, 0).addBox(-4.0F, -4.0F, -1.0F, 8.0F, 8.0F, 2.0F);
 
         coreCrystal = new ModelRenderer(this);
         coreCrystal.setPos(0.0F, -7.0F, -5.65F);
-        coreCrystal.texOffs(102, 0).addBox(-2.0F, -2.0F, -0.5F, 4.0F, 4.0F, 1.0F);
+        coreCrystal.texOffs(108, 0).addBox(-2.0F, -2.0F, -0.5F, 4.0F, 4.0F, 1.0F);
 
         leftShoulder = new ModelRenderer(this);
         leftShoulder.setPos(-9.0F, -8.0F, 0.0F);
-        leftShoulder.texOffs(52, 12).addBox(-4.0F, -3.0F, -4.0F, 8.0F, 6.0F, 8.0F);
+        leftShoulder.texOffs(0, 24).addBox(-4.0F, -3.0F, -4.0F, 8.0F, 6.0F, 8.0F);
 
         rightShoulder = new ModelRenderer(this);
         rightShoulder.setPos(9.0F, -8.0F, 0.0F);
-        rightShoulder.texOffs(52, 12).addBox(-4.0F, -3.0F, -4.0F, 8.0F, 6.0F, 8.0F);
+        rightShoulder.texOffs(36, 24).addBox(-4.0F, -3.0F, -4.0F, 8.0F, 6.0F, 8.0F);
 
         leftArm = new ModelRenderer(this);
         leftArm.setPos(-10.0F, -4.0F, 0.0F);
-        leftArm.texOffs(0, 42).addBox(-3.0F, -1.0F, -3.0F, 6.0F, 13.0F, 6.0F);
+        leftArm.texOffs(72, 24).addBox(-3.0F, -1.0F, -3.0F, 6.0F, 13.0F, 6.0F);
 
         rightArm = new ModelRenderer(this);
         rightArm.setPos(10.0F, -4.0F, 0.0F);
-        rightArm.texOffs(26, 42).addBox(-3.0F, -1.0F, -3.0F, 6.0F, 13.0F, 6.0F);
+        rightArm.texOffs(100, 24).addBox(-3.0F, -1.0F, -3.0F, 6.0F, 13.0F, 6.0F);
 
         leftLeg = new ModelRenderer(this);
         leftLeg.setPos(-4.0F, 11.0F, 0.0F);
-        leftLeg.texOffs(0, 64).addBox(-3.0F, 0.0F, -3.0F, 6.0F, 11.0F, 6.0F);
-        leftLeg.texOffs(52, 30).addBox(-4.0F, 8.0F, -4.0F, 8.0F, 4.0F, 8.0F);
+        leftLeg.texOffs(0, 48).addBox(-3.0F, 0.0F, -3.0F, 6.0F, 11.0F, 6.0F);
+        leftLeg.texOffs(56, 48).addBox(-4.0F, 8.0F, -4.0F, 8.0F, 4.0F, 8.0F);
 
         rightLeg = new ModelRenderer(this);
         rightLeg.setPos(4.0F, 11.0F, 0.0F);
-        rightLeg.texOffs(26, 64).addBox(-3.0F, 0.0F, -3.0F, 6.0F, 11.0F, 6.0F);
-        rightLeg.texOffs(52, 30).addBox(-4.0F, 8.0F, -4.0F, 8.0F, 4.0F, 8.0F);
+        rightLeg.texOffs(28, 48).addBox(-3.0F, 0.0F, -3.0F, 6.0F, 11.0F, 6.0F);
+        rightLeg.texOffs(92, 48).addBox(-4.0F, 8.0F, -4.0F, 8.0F, 4.0F, 8.0F);
 
         rearCapacitor = new ModelRenderer(this);
         rearCapacitor.setPos(0.0F, -7.0F, 4.0F);
-        rearCapacitor.texOffs(86, 0).addBox(-3.0F, -4.0F, 0.0F, 6.0F, 8.0F, 2.0F);
+        rearCapacitor.texOffs(0, 70).addBox(-3.0F, -4.0F, 0.0F, 6.0F, 8.0F, 2.0F);
     }
 
     @Override
