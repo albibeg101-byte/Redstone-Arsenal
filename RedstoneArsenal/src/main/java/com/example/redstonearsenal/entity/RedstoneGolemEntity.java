@@ -345,7 +345,8 @@ public class RedstoneGolemEntity extends IronGolemEntity {
 
     @Override
     public boolean doHurtTarget(Entity target) {
-        if (getEnergy() < ATTACK_COST) {
+        // The sentinel does not stop to fight while its low-energy recharge routine is active.
+        if (seekingRecharge || getEnergy() < ATTACK_COST) {
             return false;
         }
 
