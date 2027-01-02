@@ -1,4 +1,4 @@
-# Redstone Arsenal 1.6.0 — Minecraft 1.16.5 Forge
+# Redstone Arsenal 1.6.1 — Minecraft 1.16.5 Forge
 
 В версии 1.6.0 улучшено поведение подзарядки и блокировка обычного лечения железом.
 
