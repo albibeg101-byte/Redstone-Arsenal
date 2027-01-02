@@ -141,55 +141,59 @@ public class RedstoneGolemEntity extends IronGolemEntity {
      * the capacitor is full, then resumes its regular movement behavior.
      */
     private void updateRechargeSeeking() {
-        // A low capacitor has priority over combat: disengage and seek a charger.
-        if (getEnergy() <= LOW_ENERGY_THRESHOLD && getTarget() != null) {
-            setTarget(null);
-        }
-        if (getTarget() != null) {
-            return;
-        }
-
-        if (getEnergy() >= MAX_ENERGY) {
-            boolean wasRecharging = seekingRecharge || rechargingOnBlock || rechargeTarget != null;
-            seekingRecharge = false;
-            rechargingOnBlock = false;
-            rechargeTarget = null;
-            if (wasRecharging) {
-                getNavigation().stop();
-            }
-            return;
-        }
-
-        if (isStandingOnRedstoneBlock()) {
-            rechargingOnBlock = true;
-            seekingRecharge = false;
-            rechargeTarget = null;
-            getNavigation().stop();
-            return;
-        }
-
-        rechargingOnBlock = false;
+        // Once low-energy mode starts, charging takes priority over combat and patrol.
         if (!seekingRecharge && getEnergy() <= LOW_ENERGY_THRESHOLD) {
             seekingRecharge = true;
         }
 
-        if (!seekingRecharge || tickCount % RECHARGE_SEARCH_INTERVAL != 0) {
+        // Do not leave the charging state until the capacitor is completely full.
+        if (seekingRecharge) {
+            if (getTarget() != null) {
+                setTarget(null);
+            }
+
+            if (getEnergy() >= MAX_ENERGY) {
+                seekingRecharge = false;
+                rechargingOnBlock = false;
+                rechargeTarget = null;
+                getNavigation().stop();
+                return;
+            }
+
+            // Confirm that the redstone block is directly beneath the golem.
+            // Stop navigation every server tick so it remains planted on the block while charging.
+            if (isStandingOnRedstoneBlock()) {
+                rechargingOnBlock = true;
+                rechargeTarget = blockPosition().below();
+                getNavigation().stop();
+                setDeltaMovement(0.0D, getDeltaMovement().y, 0.0D);
+                return;
+            }
+
+            rechargingOnBlock = false;
+            if (tickCount % RECHARGE_SEARCH_INTERVAL != 0) {
+                return;
+            }
+
+            if (rechargeTarget == null || !isValidCharger(rechargeTarget)) {
+                rechargeTarget = findNearestReachableCharger();
+            }
+
+            if (rechargeTarget != null) {
+                BlockPos standingPosition = rechargeTarget.above();
+                getNavigation().moveTo(
+                        standingPosition.getX() + 0.5D,
+                        standingPosition.getY(),
+                        standingPosition.getZ() + 0.5D,
+                        1.15D
+                );
+            }
+            // Do not allow the guard anchor or ordinary target AI to override charging movement.
             return;
         }
 
-        if (rechargeTarget == null || !isValidCharger(rechargeTarget)) {
-            rechargeTarget = findNearestReachableCharger();
-        }
-
-        if (rechargeTarget != null) {
-            BlockPos standingPosition = rechargeTarget.above();
-            getNavigation().moveTo(
-                    standingPosition.getX() + 0.5D,
-                    standingPosition.getY(),
-                    standingPosition.getZ() + 0.5D,
-                    1.15D
-            );
-        }
+        rechargingOnBlock = false;
+        rechargeTarget = null;
     }
 
     private boolean isStandingOnRedstoneBlock() {
